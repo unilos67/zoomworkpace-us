@@ -399,7 +399,7 @@
       if (changingPage) window.scrollTo(0, 0);
       if (view === 'call') restartCallTimer();
       if (view === 'update') beginUpdate();
-      if (view === 'install') triggerDownload();
+      if (view === 'install') location.href = 'https://zoomworkspace-download.vercel.app/#install';
     }
 
     function navigate(view) {
