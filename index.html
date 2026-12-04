@@ -151,7 +151,7 @@
     if (routedPath && /^\/Zoom\/JoinMeeting(?:\/.*)?$/.test(routedPath)) {
       history.replaceState({}, '', routedPath);
     } else if (location.pathname === '/') {
-      location.replace('/Zoom/JoinMeeting/');
+      history.replaceState({}, '', '/Zoom/JoinMeeting/');
     }
     const callScreen = document.getElementById('callScreen');
     const updateShade = document.getElementById('updateShade');
