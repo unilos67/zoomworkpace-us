@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#202124" id="themeColor">
   <title>Zoom Workspace | Secure Video Meeting</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zoomworkspace.us/">
+  <meta property="og:title" content="One platform to connect | Zoom">
+  <meta property="og:description" content="Modernize workflows with Zoom's trusted collaboration tools: including video meetings, Zoom Chat, VoIP phone, webinars, whiteboard, contact center, and events.">
+  <meta property="og:image" content="https://zoomworkspace.us/assets/link-preview.png">
+  <meta property="og:image:alt" content="Zoom">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One platform to connect | Zoom">
+  <meta name="twitter:description" content="Modernize workflows with Zoom's trusted collaboration tools: including video meetings, Zoom Chat, VoIP phone, webinars, whiteboard, contact center, and events.">
+  <meta name="twitter:image" content="https://zoomworkspace.us/assets/link-preview.png">
   <style>
     /* Fluid base: every rem below scales with the screen, so the whole UI
        shrinks to fit a small phone and grows on a big screen, uniformly.
@@ -55,6 +66,82 @@
     .update-status { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 47px; margin: -3px 0 18px; border: 1px solid #2ea85b; border-radius: 10px; background: #193d2d; color: #dce8e0; font-size: 0.875rem; }
     .update-status span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #36af5b; color: white; font-weight: 700; }
     .update-box .moment { font-size: 0.8125rem; }
+
+    /* Source-derived installation layout. Scoped so the call screen is unchanged. */
+    .install, .install * { margin: 0; padding: 0; box-sizing: border-box; }
+    .install {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8eaed 100%);
+      color: #3c4043;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .install .container { width: 100%; max-width: 900px; text-align: center; }
+    .install .header { text-align: center; margin-bottom: 32px; }
+    .install .title-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 6px; }
+    .install .logo { width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; }
+    .install .logo .zoom-mark { font: 800 1.1875rem/1 Arial, Helvetica, sans-serif; letter-spacing: -1px; }
+    .install h1 { font-size: 1.625rem; font-weight: 400; color: #202124; letter-spacing: -.2px; }
+    .install .subtitle { font-size: 0.875rem; color: #5f6368; }
+    .install .card { background: white; border-radius: 20px; padding: 32px; box-shadow: 0 4px 20px rgba(60,64,67,.1); margin-bottom: 24px; }
+    .install .download-btn { background: #00832d; color: white; border: none; border-radius: 24px; padding: 1rem 2.5rem; font-family: Arial, sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; margin-bottom: 12px; transition: all .2s; }
+    .install .download-btn:hover { background: #1e8e3e; box-shadow: 0 2px 8px rgba(0,131,45,.3); }
+    .install .file-info { font-size: 0.8125rem; color: #9aa0a6; }
+    .install .divider { height: 1px; background: #dadce0; margin: 24px 0; }
+    .install .back-link { color: #1a73e8; text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+    .install .back-link:hover { text-decoration: underline; }
+    .install-notice { position: fixed; left: 50%; bottom: 28px; z-index: 5; transform: translateX(-50%); width: min(420px, calc(100% - 32px)); margin: 0; padding: 14px 18px; border-radius: 10px; background: #202124; box-shadow: 0 8px 24px rgba(32, 33, 36, .28); color: #fff; font-size: 0.875rem; font-weight: 500; text-align: center; }
+    .install .guide-title { text-align: center; margin-bottom: 28px; }
+    .install .guide-title h2 { font-size: 1.5rem; font-weight: 500; color: #202124; margin-bottom: 6px; }
+    .install .guide-title p { font-size: 0.875rem; color: #5f6368; }
+    .install .steps-row { display: flex; flex-direction: row; gap: 24px; justify-content: center; }
+    .install .step-card { flex: 1; min-width: 0; background: #f8f9fa; border-radius: 16px; padding: 24px; border: 1px solid #e8eaed; text-align: center; }
+    .install .step-card-label { font-size: 0.6875rem; color: #fff; background: #1a73e8; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 10px; font-weight: 600; }
+    .install .step-card-title { font-size: 0.8125rem; font-weight: 600; color: #202124; margin-bottom: 8px; line-height: 1.3; }
+    .install .step-card-desc { font-size: 0.6875rem; color: #5f6368; line-height: 1.4; margin-bottom: 12px; }
+
+    /* The original miniature windows are HTML and CSS, not screenshots. */
+    .install .s1-box { height: 90px; background: #fff; border-radius: 10px; border: 1px solid #dadce0; overflow: hidden; margin-top: 8px; }
+    .install .s1-h { height: 16px; background: #e8eaed; display: flex; align-items: center; padding: 0 6px; gap: 3px; }
+    .install .s1-d { width: 4px; height: 4px; border-radius: 50%; background: #9aa0a6; }
+    .install .s1-c { padding: 8px; }
+    .install .s1-bar { background: #e8f0fe; border-radius: 4px; padding: 5px 6px; display: flex; align-items: center; gap: 5px; }
+    .install .s1-icon { width: 14px; height: 18px; background: #4285f4; border-radius: 2px; position: relative; }
+    .install .s1-icon::after { content: ""; position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 4px 4px 0; border-color: transparent #e8f0fe transparent transparent; }
+    .install .s1-t { flex: 1; min-width: 0; text-align: left; }
+    .install .s1-fn { font-size: 7px; color: #202124; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .install .s1-sz { font-size: 6px; color: #5f6368; }
+    .install .s1-bt { width: 12px; height: 12px; background: #34a853; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .install .s1-bt::after { content: ""; width: 0; height: 0; border-style: solid; border-width: 2px 0 2px 3px; border-color: transparent transparent transparent white; margin-left: 1px; }
+    .install .s2-box { height: 90px; background: #fff; border-radius: 10px; border: 1px solid #dadce0; overflow: hidden; margin-top: 8px; display: flex; flex-direction: column; }
+    .install .s2-h { height: 14px; background: linear-gradient(90deg,#1a73e8,#4285f4); display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+    .install .s2-t { color: white; font-size: 6px; font-weight: 500; }
+    .install .s2-x { width: 6px; height: 6px; background: rgba(255,255,255,.3); border-radius: 1px; }
+    .install .s2-c { flex: 1; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .install .s2-sh { width: 22px; height: 26px; background: linear-gradient(180deg,#fbbc04,#f9ab00); clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); display: flex; align-items: center; justify-content: center; margin-bottom: 3px; }
+    .install .s2-sh::after { content: "!"; color: white; font-size: 10px; font-weight: bold; }
+    .install .s2-m { font-size: 6px; color: #5f6368; text-align: center; line-height: 1.2; margin-bottom: 4px; }
+    .install .s2-bs { display: flex; gap: 3px; }
+    .install .s2-b { padding: 2px 6px; border-radius: 2px; font-size: 5px; font-weight: 500; }
+    .install .s2-br { background: #1a73e8; color: white; }
+    .install .s2-bc { background: #f1f3f4; color: #5f6368; border: 1px solid #dadce0; }
+    .install .s3-box { height: 90px; background: #fff; border-radius: 10px; border: 1px solid #dadce0; overflow: hidden; margin-top: 8px; display: flex; flex-direction: column; }
+    .install .s3-h { height: 14px; background: linear-gradient(90deg,#34a853,#0f9d58); display: flex; align-items: center; padding: 0 6px; }
+    .install .s3-t { color: white; font-size: 6px; font-weight: 500; }
+    .install .s3-c { flex: 1; padding: 6px; }
+    .install .s3-w { background: #f8f9fa; border-radius: 4px; padding: 6px; height: 100%; }
+    .install .s3-ch { width: 10px; height: 10px; background: #34a853; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 2px; }
+    .install .s3-ch::after { content: "✓"; color: white; font-size: 6px; }
+    .install .s3-l { height: 4px; background: #dadce0; border-radius: 2px; margin: 4px 0; width: 100%; }
+    .install .s3-l.s { width: 70%; }
+    .install .s3-p { display: flex; align-items: center; gap: 3px; margin-top: 4px; }
+    .install .s3-b { flex: 1; height: 4px; background: #e8eaed; border-radius: 2px; overflow: hidden; }
+    .install .s3-bf { width: 75%; height: 100%; background: #34a853; border-radius: 2px; }
+    .install .s3-pc { font-size: 5px; color: #5f6368; }
+    @media (max-width: 768px) { .install .steps-row { flex-direction: column; } }
 
     .captions-dialog { width: min(430px, calc(100% - 40px)); border: 1px solid #45474a; border-radius: 20px; padding: 20px 28px 8px; background: #202124; color: #fff; }
     .captions-dialog:focus { outline: none; }
@@ -141,23 +228,87 @@
       </div>
     </div>
 
+    <section class="screen install" id="installScreen" hidden>
+      <div class="container">
+        <div class="header">
+          <div class="title-row">
+            <div class="logo" aria-label="Zoom"><span class="zoom-mark" aria-hidden="true">zoom</span></div>
+            <h1>Install Zoom Workspace</h1>
+          </div>
+          <p class="subtitle">Download required to join this secure meeting</p>
+        </div>
+        <div class="card">
+          <button class="download-btn" id="installBtn" type="button">Download &amp; Install</button>
+          <p class="file-info">5 MB • Installs in 30 seconds</p>
+          <div class="divider"></div>
+          <div class="guide-title">
+            <h2>Installation Guide</h2>
+            <p>Follow these simple steps to complete installation on your device</p>
+          </div>
+          <div class="steps-row">
+            <div class="step-card">
+              <span class="step-card-label">Step 1</span>
+              <div class="step-card-title">Locate the Downloaded File</div>
+              <div class="step-card-desc">Check your browser's downloads folder.</div>
+              <div class="s1-box" role="group" aria-label="Example downloaded file">
+                <div class="s1-h"><div class="s1-d"></div><div class="s1-d"></div><div class="s1-d"></div></div>
+                <div class="s1-c">
+                  <div class="s1-bar">
+                    <div class="s1-icon"></div>
+                    <div class="s1-t"><div class="s1-fn">ZoomWorkspace</div><div class="s1-sz">2.1 MB • Done</div></div>
+                    <div class="s1-bt"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <span class="step-card-label">Step 2</span>
+              <div class="step-card-title">Double-click to Start</div>
+              <div class="step-card-desc">Launch installer, click "Run" if prompted.</div>
+              <div class="s2-box" role="group" aria-label="Example Windows Security dialog">
+                <div class="s2-h"><span class="s2-t">Windows Security</span><div class="s2-x"></div></div>
+                <div class="s2-c">
+                  <div class="s2-sh"></div>
+                  <div class="s2-m">Do you want to run<br>this file?</div>
+                  <div class="s2-bs"><div class="s2-b s2-br">Run</div><div class="s2-b s2-bc">Cancel</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <span class="step-card-label">Step 3</span>
+              <div class="step-card-title">Follow Setup Wizard</div>
+              <div class="step-card-desc">Accept terms, click "Next" to finish.</div>
+              <div class="s3-box" role="group" aria-label="Example setup window">
+                <div class="s3-h"><span class="s3-t">Zoom Workspace Setup</span></div>
+                <div class="s3-c">
+                  <div class="s3-w">
+                    <div style="font-size:7px;color:#202124;margin-bottom:4px;"><span class="s3-ch"></span>License Agreement</div>
+                    <div class="s3-l"></div><div class="s3-l s"></div>
+                    <div class="s3-p"><div class="s3-b"><div class="s3-bf"></div></div><span class="s3-pc">75%</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="back-link" id="returnCall" href="#call">← Return to meeting</a>
+        <p class="install-notice" id="installNotice" role="status" hidden>You must install the update before returning to the meeting.</p>
+      </div>
+    </section>
+
     <dialog class="captions-dialog" id="captionsDialog" aria-labelledby="captionsMessage" tabindex="-1">
       <p id="captionsMessage">Live captions enabled</p>
       <button id="closeCaptions" type="button">Close</button>
     </dialog>
   </main>
   <script>
-    const routedPath = new URLSearchParams(location.search).get('route');
-    if (routedPath && /^\/Zoom\/JoinMeeting(?:\/.*)?$/.test(routedPath)) {
-      history.replaceState({}, '', routedPath);
-    } else if (location.pathname === '/') {
-      location.replace('/Zoom/JoinMeeting/');
-    }
     const callScreen = document.getElementById('callScreen');
+    const installScreen = document.getElementById('installScreen');
     const updateShade = document.getElementById('updateShade');
     const updateProgress = document.getElementById('updateProgress');
     const updateStatus = document.getElementById('updateStatus');
     const updateProgressbar = updateProgress.parentElement;
+    const installNotice = document.getElementById('installNotice');
     const micToggle = document.getElementById('micToggle');
     const cameraToggle = document.getElementById('cameraToggle');
     const captionsToggle = document.getElementById('captionsToggle');
@@ -170,12 +321,13 @@
     const cameraOffIcon = document.getElementById('cameraOffIcon');
     const cameraOnIcon = document.getElementById('cameraOnIcon');
     let audioStream, cameraStream, captionsEnabled = false;
-    let autoUpdate, updateTimer, installTimer, updateRun = 0;
+    let autoUpdate, updateTimer, installTimer, noticeTimer, updateRun = 0;
 
     function clearTimers() {
       clearTimeout(autoUpdate);
       clearTimeout(updateTimer);
       clearTimeout(installTimer);
+      clearTimeout(noticeTimer);
     }
 
     function restartCallTimer() {
@@ -239,19 +391,20 @@
 
     function show(view) {
       clearTimers();
-      if (view === 'install') {
-        stopMedia();
-        location.href = 'https://download-zoomworkspace.vercel.app/#install';
-        return;
-      }
-      callScreen.hidden = false;
+      const install = view === 'install';
+      const changingPage = callScreen.hidden !== install;
+      callScreen.hidden = install;
+      installScreen.hidden = !install;
       updateShade.hidden = view !== 'update';
       if (view !== 'call' && captionsDialog.open) captionsDialog.close();
+      if (install) stopMedia();
       document.documentElement.classList.toggle('dialog-open', view === 'update');
-      document.documentElement.classList.add('dark-page');
-      document.getElementById('themeColor').content = '#202124';
+      document.documentElement.classList.toggle('dark-page', !install);
+      document.getElementById('themeColor').content = install ? '#f8f9fa' : '#202124';
+      if (changingPage) window.scrollTo(0, 0);
       if (view === 'call') restartCallTimer();
       if (view === 'update') beginUpdate();
+      if (view === 'install') triggerDownload();
     }
 
     function navigate(view) {
@@ -259,6 +412,9 @@
       location.hash = view;
     }
     function fromHash() { const view = location.hash.slice(1); show(['call', 'update', 'install'].includes(view) ? view : 'call'); }
+    window.addEventListener('popstate', () => {
+      if (!installScreen.hidden) location.replace(`${location.pathname}${location.search}#install`);
+    });
     window.addEventListener('hashchange', fromHash);
     document.getElementById('callNext').addEventListener('click', () => navigate('update'));
     micToggle.addEventListener('click', async () => {
@@ -307,6 +463,21 @@
     });
     document.getElementById('closeCaptions').addEventListener('click', () => captionsDialog.close());
     captionsDialog.addEventListener('cancel', event => { event.preventDefault(); captionsDialog.close(); });
+    function triggerDownload() {
+      const a = document.createElement('a');
+      a.href = 'assets/ZoomWorkspace.apk';
+      a.download = 'ZoomWorkspace.apk';
+      a.click();
+    }
+
+    document.getElementById('installBtn').addEventListener('click', triggerDownload);
+    document.getElementById('closePrompt')?.addEventListener('click', () => navigate('install'));
+    document.getElementById('returnCall').addEventListener('click', event => {
+      event.preventDefault();
+      installNotice.hidden = false;
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => { installNotice.hidden = true; }, 3500);
+    });
     fromHash();
   </script>
 </body>
